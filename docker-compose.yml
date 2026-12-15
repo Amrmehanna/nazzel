@@ -1,0 +1,14 @@
+services:
+  nazzel:
+    build: .
+    container_name: nazzel
+    ports:
+      - "8000:8000"
+    environment:
+      NAZZEL_MAX_JOBS: "2"        # downloads running at the same time
+      NAZZEL_FILE_TTL: "3600"     # seconds before finished files are deleted
+      # NAZZEL_TOKEN: "change-me" # uncomment to require an access token
+      # NAZZEL_COOKIES: /data/cookies.txt  # for login-only posts (Instagram etc.)
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nazzel
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: NAZZEL_MAX_JOBS
+        value: "1"
+      - key: NAZZEL_FILE_TTL
+        value: "1800"
+      - key: NAZZEL_DOWNLOAD_DIR
+        value: /tmp/nazzel
+      - key: NAZZEL_TOKEN
+        generateValue: true

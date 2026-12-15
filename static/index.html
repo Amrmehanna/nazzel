@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<title>نزّل · Nazzel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230E6B4F'/><path d='M16 8v12m-5-5 5 5 5-5M10 24h12' stroke='%23E4F87A' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3EFE6; --surface:#FFFDF8; --sunk:#ECE7DB; --ink:#16201B; --muted:#6B716A; --line:#E2DCCE;
+  --brand:#0E6B4F; --brand-ink:#FFFFFF; --lime:#E4F87A; --danger:#B4372B; --danger-bg:#FBE9E5;
+  --radius:20px; --shadow:0 1px 0 rgba(22,32,27,.04), 0 8px 24px -12px rgba(22,32,27,.18);
+  --font:"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121614; --surface:#1B201D; --sunk:#232925; --ink:#EEF1EC; --muted:#9AA39C; --line:#2C332E;
+  --brand:#3FC394; --brand-ink:#0B1410; --lime:#E4F87A; --danger:#FF8A7A; --danger-bg:#3A201C;
+  --shadow:0 8px 28px -14px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;
+  min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.hidden{display:none!important}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:var(--brand);display:grid;place-items:center}
+.logo small{font-weight:500;font-size:13px;color:var(--muted);margin-inline-start:8px}
+.lang{border:1px solid var(--line);background:var(--surface);border-radius:999px;height:36px;padding:0 14px;
+  font-weight:600;font-size:14px}
+
+h1{font-size:28px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+
+/* input */
+.field{display:flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:var(--radius);padding:6px;box-shadow:var(--shadow);transition:border-color .15s}
+.field:focus-within{border-color:var(--brand)}
+.field input{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:12px 10px;font-size:16px;direction:ltr;text-align:left}
+.field input::placeholder{color:var(--muted);opacity:.8}
+[dir=rtl] .field input:placeholder-shown{text-align:right;direction:rtl}
+.ghost{border:0;background:var(--sunk);border-radius:14px;height:44px;padding:0 14px;font-weight:600;font-size:14px;
+  display:flex;align-items:center;gap:6px;white-space:nowrap}
+.primary{width:100%;border:0;background:var(--brand);color:var(--brand-ink);border-radius:16px;height:54px;
+  font-weight:700;font-size:17px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:transform .1s, opacity .15s}
+.primary:active{transform:scale(.985)}
+.primary:disabled{opacity:.55;cursor:default}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  margin-top:18px;overflow:hidden;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.media{display:flex;gap:12px;padding:12px}
+.thumb{position:relative;flex:0 0 116px;height:72px;border-radius:12px;background:var(--sunk) center/cover no-repeat;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dur{position:absolute;bottom:5px;inset-inline-end:5px;background:rgba(0,0,0,.72);color:#fff;font-size:11.5px;
+  font-weight:600;padding:1px 6px;border-radius:6px}
+.meta{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.title{font-weight:600;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.byline{color:var(--muted);font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--sunk);border-radius:14px;padding:4px;margin:4px 12px 10px}
+.seg button{border:0;background:transparent;border-radius:11px;height:40px;font-weight:600;font-size:14.5px;color:var(--muted)}
+.seg button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:disabled{opacity:.4;cursor:default}
+
+.opts{list-style:none;margin:0;padding:0 12px 4px;display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;
+  cursor:pointer;transition:border-color .12s, background .12s}
+.opt[aria-checked=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,var(--surface))}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center}
+.opt[aria-checked=true] .radio{border-color:var(--brand)}
+.opt[aria-checked=true] .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.q{font-weight:700;font-size:16px}
+.tag{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--lime);color:#1d2a10;margin-inline-start:6px}
+.tag.soft{background:var(--sunk);color:var(--muted)}
+.size{margin-inline-start:auto;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.card .primary{width:calc(100% - 24px);margin:10px 12px 12px}
+.note{color:var(--muted);font-size:12.5px;padding:0 14px 12px;margin:0}
+
+/* progress */
+.prog{padding:18px 16px 16px}
+.prog-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.phase{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:p 1.2s ease-in-out infinite}
+@keyframes p{50%{opacity:.25}}
+.pct{font-size:40px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.bar{height:10px;background:var(--sunk);border-radius:999px;overflow:hidden;margin:14px 0 14px}
+.bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:inherit;transition:width .35s ease}
+.bar.indet i{width:35%;animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(320%)}}
+[dir=rtl] .bar.indet i{animation-name:slide-rtl}
+@keyframes slide-rtl{from{transform:translateX(110%)}to{transform:translateX(-320%)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--sunk);border-radius:12px;padding:8px 10px}
+.stat span{display:block;color:var(--muted);font-size:12px}
+.stat b{font-size:14.5px;font-variant-numeric:tabular-nums;font-weight:600}
+.link-btn{background:none;border:0;color:var(--muted);font-weight:600;font-size:14px;margin:14px auto 0;display:block;padding:6px 10px}
+
+/* done */
+.done{padding:22px 16px 16px;text-align:center}
+.check{width:56px;height:56px;border-radius:50%;background:var(--lime);display:grid;place-items:center;margin:0 auto 10px}
+.done h2{margin:0 0 4px;font-size:20px}
+.fname{color:var(--muted);font-size:13.5px;word-break:break-word;margin:0 0 4px}
+a.primary{text-decoration:none}
+
+/* error */
+.err{background:var(--danger-bg);color:var(--danger);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14.5px;font-weight:500;animation:in .2s}
+.err small{display:block;opacity:.8;font-weight:400;font-size:12px;margin-top:4px;direction:ltr;text-align:start;word-break:break-word}
+
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4F87A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M6 20h12"/></svg></div>
+      <span>نزّل<small class="ltr">Nazzel</small></span>
+    </div>
+    <button class="lang" id="langBtn" aria-label="Switch language">EN</button>
+  </header>
+
+  <h1 data-i="headline"></h1>
+  <p class="sub" data-i="sub"></p>
+
+  <form id="form" autocomplete="off">
+    <div class="field">
+      <input id="url" type="url" inputmode="url" enterkeyhint="go" spellcheck="false" required>
+      <button type="button" class="ghost" id="pasteBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>
+        <span data-i="paste"></span>
+      </button>
+    </div>
+    <button class="primary" id="fetchBtn" type="submit"><span data-i="fetch"></span></button>
+  </form>
+
+  <div id="error" class="err hidden" role="alert"></div>
+
+  <!-- choose -->
+  <section id="pick" class="card hidden">
+    <div class="media">
+      <div class="thumb" id="thumb"><span class="dur ltr hidden" id="dur"></span></div>
+      <div class="meta"><div class="title" id="title" dir="auto"></div><div class="byline" id="byline" dir="auto"></div></div>
+    </div>
+    <div class="seg" role="tablist">
+      <button role="tab" id="tabVideo" data-mode="video" data-i="video"></button>
+      <button role="tab" id="tabAudio" data-mode="audio" data-i="audio"></button>
+    </div>
+    <ul class="opts" id="opts" role="radiogroup"></ul>
+    <button class="primary" id="dlBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M6 20h12"/></svg><span data-i="download"></span></button>
+    <p class="note" data-i="approx"></p>
+  </section>
+
+  <!-- progress -->
+  <section id="progress" class="card hidden" aria-live="polite">
+    <div class="prog">
+      <div class="prog-top">
+        <div class="phase"><i class="dot"></i><span id="phase"></span></div>
+        <div class="pct ltr" id="pct">0%</div>
+      </div>
+      <div class="bar" id="bar"><i></i></div>
+      <div class="stats">
+        <div class="stat"><span data-i="speed"></span><b class="ltr" id="speed">—</b></div>
+        <div class="stat"><span data-i="eta"></span><b class="ltr" id="eta">—</b></div>
+        <div class="stat"><span data-i="size"></span><b class="ltr" id="sz">—</b></div>
+      </div>
+      <button class="link-btn" id="cancelBtn" data-i="cancel"></button>
+    </div>
+  </section>
+
+  <!-- done -->
+  <section id="done" class="card hidden">
+    <div class="done">
+      <div class="check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d2a10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h2 data-i="ready"></h2>
+      <p class="fname" id="fname" dir="auto"></p>
+      <a class="primary" id="saveBtn" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M6 20h12"/></svg><span data-i="save"></span></a>
+      <button class="link-btn" id="againBtn" data-i="another"></button>
+    </div>
+  </section>
+
+  <footer data-i="footer"></footer>
+</div>
+
+<script>
+const T = {
+  ar: {
+    headline:"الصق الرابط، ونزّل.", sub:"فيديو بالجودة اللي تختارها، أو صوت MP3 — من أغلب المنصات.",
+    placeholder:"الصق رابط الفيديو هنا", paste:"لصق", fetch:"جلب الجودات", fetching:"جاري الجلب…",
+    video:"فيديو", audio:"صوت MP3", download:"تنزيل", approx:"الأحجام تقريبية وقد تختلف قليلًا.",
+    original:"الأصلي", speed:"السرعة", eta:"المتبقي", size:"الحجم", cancel:"إلغاء",
+    ready:"الملف جاهز", save:"حفظ على الجهاز", another:"تنزيل رابط آخر", noVideo:"لا يوجد فيديو لهذا الرابط",
+    footer:"للاستخدام الشخصي · نزّل فقط المحتوى الذي يحق لك تنزيله",
+    ph:{queued:"في الانتظار…",preparing:"جاري التحضير…",downloading:"جاري تنزيل الفيديو",downloading_a:"جاري تنزيل الصوت",
+        downloading_audio:"جاري تنزيل الصوت",merging:"دمج الصوت والصورة…",converting:"تحويل إلى MP3…",processing:"معالجة الملف…"},
+    part:(a,b)=>` (${a}/${b})`,
+    err:{invalid_url:"الرابط غير صالح. تأكد إنه يبدأ بـ https://",unsupported:"المنصة دي أو الرابط ده غير مدعوم.",
+      private:"المحتوى خاص أو يحتاج تسجيل دخول.",network:"مشكلة في الاتصال بالمنصة. جرّب تاني.",format:"الجودة دي مش متاحة. اختر جودة أخرى.",
+      generic:"حصلت مشكلة. جرّب تاني.",unauthorized:"مطلوب رمز الدخول.",cancelled:"تم الإلغاء.",lost:"انقطع الاتصال بالخادم."},
+    tokenAsk:"أدخل رمز الدخول لهذا الخادم:"
+  },
+  en: {
+    headline:"Paste a link. Get the file.", sub:"Video at the quality you pick, or MP3 audio — from most platforms.",
+    placeholder:"Paste a video link", paste:"Paste", fetch:"Get qualities", fetching:"Fetching…",
+    video:"Video", audio:"MP3 audio", download:"Download", approx:"Sizes are estimates and may vary slightly.",
+    original:"Original", speed:"Speed", eta:"Time left", size:"Size", cancel:"Cancel",
+    ready:"Your file is ready", save:"Save to device", another:"Download another link", noVideo:"No video for this link",
+    footer:"For personal use · only download content you have the right to",
+    ph:{queued:"Waiting in queue…",preparing:"Preparing…",downloading:"Downloading video",downloading_a:"Downloading audio",
+        downloading_audio:"Downloading audio",merging:"Merging audio and video…",converting:"Converting to MP3…",processing:"Processing file…"},
+    part:(a,b)=>` (${a}/${b})`,
+    err:{invalid_url:"That link isn't valid. Make sure it starts with https://",unsupported:"This platform or link isn't supported.",
+      private:"This content is private or needs a login.",network:"Couldn't reach the platform. Try again.",format:"That quality isn't available. Pick another one.",
+      generic:"Something went wrong. Try again.",unauthorized:"An access token is required.",cancelled:"Cancelled.",lost:"Lost connection to the server."},
+    tokenAsk:"Enter this server's access token:"
+  }
+};
+const $ = id => document.getElementById(id);
+const store = { get:k=>{try{return localStorage.getItem(k)}catch{return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}} };
+let lang = store.get("nz-lang") || "ar";
+const S = { info:null, url:"", mode:"video", sel:null, job:null, es:null, last:null };
+
+/* ---------- formatting ---------- */
+const fmtBytes = b => { if(!b && b!==0) return "—"; const u=["B","KB","MB","GB"]; let i=0; while(b>=1024&&i<3){b/=1024;i++} return (b>=100||i===0?Math.round(b):b.toFixed(1))+" "+u[i]; };
+const fmtTime = s => { if(s==null||!isFinite(s)) return "—"; s=Math.round(s); const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,"0"); return h?`${h}:${String(m).padStart(2,"0")}:${x}`:`${m}:${x}`; };
+const t = k => T[lang][k];
+
+/* ---------- i18n ---------- */
+function applyLang(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+  $("url").placeholder = t("placeholder");
+  $("langBtn").textContent = lang==="ar"?"EN":"ع";
+  if(S.info) renderOpts();
+  if(S.last) renderProgress(S.last);
+  const e=$("error"); if(!e.classList.contains("hidden") && e.dataset.code) showError(e.dataset.code, e.dataset.msg);
+}
+$("langBtn").onclick = ()=>{ lang = lang==="ar"?"en":"ar"; store.set("nz-lang",lang); applyLang(); };
+
+/* ---------- api ---------- */
+const token = () => store.get("nz-token") || "";
+async function api(path, opts={}){
+  const r = await fetch(path,{...opts,headers:{"Content-Type":"application/json","X-Nazzel-Token":token(),...(opts.headers||{})}});
+  if(r.status===401){ const v=prompt(t("tokenAsk")); if(v){store.set("nz-token",v); return api(path,opts);} throw {code:"unauthorized"}; }
+  const data = await r.json().catch(()=>({}));
+  if(!r.ok){ const d=data.detail; throw typeof d==="object"?d:{code:d||"generic"}; }
+  return data;
+}
+const withToken = p => token()? `${p}${p.includes("?")?"&":"?"}token=${encodeURIComponent(token())}` : p;
+
+/* ---------- views ---------- */
+function show(...ids){ ["pick","progress","done"].forEach(id=>$(id).classList.toggle("hidden",!ids.includes(id))); }
+function showError(code,msg){
+  const e=$("error"); e.dataset.code=code; e.dataset.msg=msg||"";
+  e.innerHTML=""; e.append(t("err")[code]||t("err").generic);
+  if(msg && (code==="generic"||code==="network")){ const s=document.createElement("small"); s.textContent=msg; e.append(s); }
+  e.classList.remove("hidden");
+}
+const hideError = ()=>$("error").classList.add("hidden");
+
+/* ---------- step 1: fetch info ---------- */
+$("pasteBtn").onclick = async ()=>{
+  try{ const v=(await navigator.clipboard.readText()).trim(); if(v){ $("url").value=v; $("form").requestSubmit(); } }
+  catch{ $("url").focus(); }
+};
+$("form").onsubmit = async ev=>{
+  ev.preventDefault(); hideError(); closeStream();
+  const url=$("url").value.trim(); if(!url) return;
+  const b=$("fetchBtn"); b.disabled=true; b.innerHTML=`<i class="spin"></i><span>${t("fetching")}</span>`;
+  show();
+  try{
+    S.info = await api("/api/info",{method:"POST",body:JSON.stringify({url})}); S.url=url;
+    S.mode = S.info.videos.length? "video":"audio"; S.sel=null;
+    renderInfo(); show("pick");
+    setTimeout(()=>$("pick").scrollIntoView({behavior:"smooth",block:"start"}),50);
+  }catch(e){ showError(e.code||"network", e.message); }
+  finally{ b.disabled=false; b.innerHTML=`<span data-i="fetch">${t("fetch")}</span>`; }
+};
+
+function renderInfo(){
+  const i=S.info, th=$("thumb");
+  th.querySelectorAll("img").forEach(x=>x.remove());
+  if(i.thumbnail){ const img=new Image(); img.referrerPolicy="no-referrer"; img.alt=""; img.src=i.thumbnail; img.onerror=()=>img.remove(); th.prepend(img); }
+  $("dur").textContent=fmtTime(i.duration); $("dur").classList.toggle("hidden",!i.duration);
+  $("title").textContent=i.title;
+  $("byline").textContent=[i.uploader,i.platform].filter(Boolean).join(" · ");
+  $("tabVideo").disabled=!i.videos.length; $("tabAudio").disabled=!i.audios.length;
+  renderOpts();
+}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ if(b.disabled) return; S.mode=b.dataset.mode; S.sel=null; renderOpts(); });
+
+function renderOpts(){
+  const i=S.info, ul=$("opts"); ul.innerHTML="";
+  $("tabVideo").setAttribute("aria-selected",S.mode==="video"); $("tabAudio").setAttribute("aria-selected",S.mode==="audio");
+  const list = S.mode==="video"? i.videos : i.audios;
+  if(S.sel==null && list.length){
+    S.sel = S.mode==="video" ? (list.find(v=>v.height && v.height<=1080)||list[0]).height : 192;
+  }
+  list.forEach(o=>{
+    const val = S.mode==="video"? o.height : o.bitrate;
+    const li=document.createElement("li"); li.className="opt"; li.setAttribute("role","radio"); li.tabIndex=0;
+    li.setAttribute("aria-checked", val===S.sel);
+    let main, tag="";
+    if(S.mode==="video"){
+      main = o.label || t("original");
+      if(o.height>=2160) tag=`<span class="tag">4K</span>`; else if(o.height>=1440) tag=`<span class="tag">2K</span>`;
+      else if(o.height>=720) tag=`<span class="tag">HD</span>`;
+      if(o.fps && o.fps>30) tag+=`<span class="tag soft ltr">${o.fps}fps</span>`;
+    } else main = `${o.bitrate} kbps`;
+    li.innerHTML=`<span class="radio"></span><span><span class="q ltr">${main}</span>${tag}</span><span class="size ltr">${o.size?"~"+fmtBytes(o.size):""}</span>`;
+    const pick=()=>{ S.sel=val; renderOpts(); };
+    li.onclick=pick; li.onkeydown=e=>{ if(e.key===" "||e.key==="Enter"){e.preventDefault();pick();} };
+    ul.append(li);
+  });
+  $("dlBtn").disabled = S.sel==null;
+}
+
+/* ---------- step 2: download + progress ---------- */
+$("dlBtn").onclick = async ()=>{
+  hideError();
+  const body = {url:S.url, kind:S.mode, ...(S.mode==="video"?{height:S.sel}:{bitrate:S.sel})};
+  try{
+    const {id} = await api("/api/download",{method:"POST",body:JSON.stringify(body)});
+    S.job=id; S.last={phase:"queued",percent:0}; renderProgress(S.last); show("progress"); listen(id);
+  }catch(e){ showError(e.code||"generic",e.message); }
+};
+
+function listen(id){
+  closeStream();
+  const es = new EventSource(withToken(`/api/jobs/${id}/events`)); S.es=es;
+  es.onmessage = m => { const j=JSON.parse(m.data); S.last=j; onJob(j); };
+  es.onerror = async ()=>{  // fall back to polling once
+    closeStream();
+    try{ const j=await api(`/api/jobs/${id}`); S.last=j; onJob(j); if(!["done","error","cancelled"].includes(j.phase)) setTimeout(()=>listen(id),1500); }
+    catch{ showError("lost"); }
+  };
+}
+function closeStream(){ if(S.es){ S.es.close(); S.es=null; } }
+
+function onJob(j){
+  if(j.phase==="done"){ closeStream(); $("fname").textContent=j.filename+(j.total?` · ${fmtBytes(j.total)}`:""); $("saveBtn").href=withToken(`/api/jobs/${j.id}/file`); show("done"); return; }
+  if(j.phase==="error"){ closeStream(); show("pick"); showError(j.error||"generic", j.message); return; }
+  if(j.phase==="cancelled"){ closeStream(); show("pick"); S.last=null; return; }
+  renderProgress(j);
+}
+function renderProgress(j){
+  const ph=t("ph"); let label = ph[j.phase] || ph.preparing;
+  if(j.parts>1 && j.phase.startsWith("downloading")) label += t("part")(j.part,j.parts);
+  $("phase").textContent=label;
+  const p=j.percent||0, indet = ["queued","preparing","merging","converting","processing"].includes(j.phase) && p<1;
+  $("pct").textContent=Math.floor(p)+"%";
+  $("bar").classList.toggle("indet",indet); $("bar").firstElementChild.style.width = indet?"":p+"%";
+  $("speed").textContent = j.speed? fmtBytes(j.speed)+"/s" : "—";
+  $("eta").textContent = fmtTime(j.eta);
+  $("sz").textContent = j.total? fmtBytes(j.total) : "—";
+}
+$("cancelBtn").onclick = async ()=>{ if(S.job){ try{ await api(`/api/jobs/${S.job}`,{method:"DELETE"}); }catch{} } };
+$("againBtn").onclick = ()=>{ closeStream(); S.info=null; S.last=null; $("url").value=""; show(); hideError(); window.scrollTo({top:0,behavior:"smooth"}); $("url").focus(); };
+
+applyLang();
+</script>
+</body>
+</html>
